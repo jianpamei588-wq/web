@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Roboto:wght@400;500&display=swap');
+
+:root {
+    --sidebar-bg: #2c3e50;
+    --main-bg: #ffffff;
+    --text-light: #ecf0f1;
+    --text-dark: #34495e;
+    --accent-color: #3498db; /* A vibrant blue */
+    --border-color: #34495e;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-dark);
+    background-color: var(--main-bg);
+}
+
+.main-container {
+    display: grid;
+    grid-template-columns: 400px 1fr; /* Fixed sidebar width, flexible content */
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-content {
+    max-width: 100%;
+    width: 100%; /* Ensure content takes full width of sidebar padding */
+}
+
+.profile-pic {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px; /* Square with slightly rounded corners */
+    border: 4px solid var(--accent-color);
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* For z-index on hover */
+    z-index: 1;
+}
+
+.profile-pic:hover {
+    transform: scale(1.2); /* Scale up on hover */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 10; /* Bring to front on hover */
+}
+
+.title-section {
+    margin-bottom: 2rem;
+}
+
+.title-section h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.title-section p {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+.sidebar section {
+    width: 100%;
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar section:first-of-type {
+    border-top: none; /* No top border for the first section */
+    padding-top: 0;
+}
+
+.sidebar h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+#about p {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.skill-category {
+    margin-bottom: 1rem;
+    text-align: left; /* Align text left within skill categories */
+}
+
+.skill-category h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.skill-category h3 i {
+    color: var(--accent-color);
+    margin-right: 0.5rem;
+}
+
+.skill-category p {
+    margin: 0;
+    opacity: 0.8;
+    padding-left: 1.5rem; /* Indent skill descriptions */
+}
+
+.email-button {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.email-button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.social-media {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.social-media a {
+    color: var(--text-light);
+    font-size: 1.5rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-media a:hover {
+    color: var(--accent-color);
+    transform: scale(1.2);
+}
+
+
+/* --- Content Area --- */
+.content-area {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('https://images.unsplash.com/photo-1581092336000-3e02281004a7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* New civil engineering background */
+    background-size: cover;
+    background-position: center;
+    padding: 4rem;
+    overflow-y: auto; /* Enable scrolling for content */
+}
+
+.content-area section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.content-area h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    color: var(--sidebar-bg);
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: 0.75rem;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+#education ul {
+    list-style: none;
+    padding: 0;
+}
+
+#education li {
+    border-left: 5px solid var(--accent-color);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0 8px 8px 0;
+    background: #f8f9fa; /* Slightly different background for list items */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#education li:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(5px);
+}
+
+#education h3 {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0 0 0.5rem 0;
+    color: var(--sidebar-bg);
+    font-size: 1.2rem;
+}
+
+#education p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Skills section in content area */
+.content-area #skills .skill-category {
+    background: #f8f9fa; /* Consistent with education list items */
+    border-left: 5px solid var(--accent-color);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    text-align: left;
+}
+
+.content-area #skills .skill-category:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(5px);
+}
+
+.content-area #skills .skill-category h3 {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0 0 0.5rem 0;
+    color: var(--sidebar-bg);
+    font-size: 1.2rem;
+}
+
+.content-area #skills .skill-category h3 i {
+    color: var(--accent-color);
+    margin-right: 0.5rem;
+}
+
+.content-area #skills .skill-category p {
+    margin: 0;
+    opacity: 1;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    padding-left: 0; /* Remove indent for skills in content area */
+}
+
+/* Certifications section in content area */
+.certification-item {
+    background: #f8f9fa; /* Consistent with education list items */
+    border-left: 5px solid var(--accent-color);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    text-align: left;
+}
+
+.certification-item:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(5px);
+}
+
+.certification-item h3 {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0 0 0.5rem 0;
+    color: var(--sidebar-bg);
+    font-size: 1.2rem;
+}
+
+.certification-item p {
+    margin: 0 0 1rem 0;
+    opacity: 1;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.view-pdf-button {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.view-pdf-button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+
+/* --- Responsive Design --- */
+@media(max-width: 900px) {
+    .main-container {
+        grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    }
+
+    .sidebar {
+        padding: 2rem 1rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .content-area {
+        padding: 2rem 1.5rem;
+    }
+
+    .title-section h1 {
+        font-size: 2rem;
+    }
+
+    .content-area h2 {
+        font-size: 1.8rem;
+    }
+}
